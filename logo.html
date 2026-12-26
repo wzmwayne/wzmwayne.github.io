@@ -110,6 +110,34 @@ select{padding:6px 9px;border: 0;border-radius: 0;font:13px inherit;color:var(--
 .dump{margin:0;font:13px/1.25 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:var(--mdst-color-muted)}
 .duo{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:14px}
 footer{max-width:1180px;margin:0 auto;padding:0 24px 60px;color:var(--muted);font-size:13px}
+
+        /* Phone / small-screen adjustments */
+        @media (max-width: 640px) {
+            header { padding: 24px 16px 4px; }
+            h1 { font-size: 22px; }
+            .lede { font-size: 14px; }
+            main { padding: 12px 16px 48px; gap: 12px; }
+            .card { padding: 14px; }
+            .mbody { grid-template-columns: 1fr; }
+            .gen { grid-template-columns: 1fr; }
+            .field { gap: 6px 8px; margin-bottom: 10px; }
+            .field > label { min-width: 44px; }
+            .field input[type=number] { width: 76px; }
+            .field select { flex: 1 1 100px; }
+            #gpadRange { width: 100%; max-width: 220px; }
+            .preview-box { height: 220px; }
+            .checker { min-height: 200px; padding: 10px; }
+            .spec dl { grid-template-columns: 1fr; gap: 2px 0; }
+            .spec dd { margin-bottom: 8px; }
+            .tabmock { flex-wrap: wrap; }
+            .tabhint { margin-left: 0; margin-top: 6px; flex-basis: 100%; }
+            .dump { max-width: 100%; overflow-x: auto; }
+            .ladder { gap: 12px; }
+            .code pre { max-height: 240px; }
+            .actions .btn { flex: 1 1 auto; }
+            img, canvas, svg { max-width: 100%; height: auto; }
+            .duo { gap: 14px; }
+        }
 </style>
 </head>
 <body class="mdst-ui">

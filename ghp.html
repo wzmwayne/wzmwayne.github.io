@@ -6,285 +6,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GitHub Proxy · 节点测速</title>
     <style>
-        /* ===== 简洁基础样式 ===== */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        /* noll-ui theme: fresh responsive layout for the speed-test page */
+        * { box-sizing: border-box; }
         body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            margin: 0 auto;
+            padding: 28px 16px 56px;
+            max-width: 1100px;
             background: var(--mdst-color-bg);
             color: var(--mdst-color-fg);
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 0 16px 32px;
+            font-family: var(--mdst-font-sans);
+            font-size: 15px;
             line-height: 1.5;
         }
         h1 {
-            font-size: 1.6rem;
-            font-weight: 600;
-            margin-bottom: 4px;
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 10px;
-            flex-wrap: wrap;
+            margin: 0 0 4px;
+            font-size: clamp(1.35rem, 3vw, 1.7rem);
+            font-weight: 600;
         }
-        .sub {
-            color: var(--mdst-color-muted);
-            font-size: 0.9rem;
-            margin-bottom: 16px;
-        }
-        .card {
-            background: var(--mdst-color-surface);
-            border-radius: 0;
-            padding: 16px 20px;
-            margin-bottom: 16px;
-            border: 0;
-            box-shadow: none;
-        }
-        .row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px 14px;
-        }
-        .row label {
-            font-weight: 500;
-            white-space: nowrap;
-            font-size: 0.92rem;
-        }
-        input[type="text"],
-        input[type="number"] {
-            padding: 6px 10px;
-            border: 0;
-            border-radius: 0;
-            font-size: 0.92rem;
-            background: var(--mdst-color-surface);
-            font-family: inherit;
-            transition: border 0.1s;
-        }
-        input[type="text"]:focus,
-        input[type="number"]:focus {
-            border-color: var(--mdst-color-focus);
-            outline: none;
-            box-shadow: none;
-        }
-        input[readonly] {
-            background: var(--mdst-color-subtle);
-            color: var(--mdst-color-muted);
-            cursor: default;
-        }
-        input[type="text"] {
-            flex: 1 1 280px;
-            min-width: 160px;
-        }
-        input[type="number"] {
-            width: 64px;
-        }
-        .btn {
-            padding: 6px 16px;
-            border: 0;
-            border-radius: 0;
-            font-weight: 500;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: 0.1s;
-            white-space: nowrap;
-        }
-        .btn-primary {
-            background: var(--mdst-color-fg);
-            color: var(--mdst-color-surface);
-        }
-        .btn-primary:hover {
-            background: var(--mdst-color-bg);
-        }
-        .btn-primary:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        .btn-success {
-            background: var(--mdst-color-success);
-            color: var(--mdst-color-surface);
-        }
-        .btn-success:hover {
-            background: var(--mdst-color-success);
-        }
-        .btn-outline {
-            background: transparent;
-            border: 0;
-        }
-        .btn-outline:hover {
-            background: var(--mdst-color-subtle);
-        }
-        .btn-sm {
-            padding: 4px 12px;
-            font-size: 0.8rem;
-        }
+        .sub { margin: 0 0 20px; color: var(--mdst-color-muted); font-size: 0.9rem; }
+        .card { background: var(--mdst-color-surface); padding: 16px 18px; margin-bottom: 16px; }
+        .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+        .row label { font-weight: 500; font-size: 0.9rem; white-space: nowrap; }
+        .mb-1 { margin-bottom: 10px; }
+        .mt-1 { margin-top: 10px; }
         .badge {
-            font-size: 0.85rem;
-            color: var(--mdst-color-muted);
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2em 0.5em;
+            font-size: var(--mdst-text-xs);
             background: var(--mdst-color-subtle);
-            padding: 0 14px;
-            border-radius: 0;
-            display: inline-block;
+            color: var(--mdst-color-fg);
+            white-space: nowrap;
         }
-        .progress-bg {
-            height: 4px;
-            background: var(--mdst-color-border);
-            border-radius: 0;
-            margin-top: 10px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--mdst-color-focus);
-            border-radius: 0;
-            transition: width 0.25s ease;
-        }
-        .info-text {
-            font-size: 0.88rem;
-            color: var(--mdst-color-muted);
-        }
-        .mt-1 {
-            margin-top: 6px;
-        }
-        .mb-1 {
-            margin-bottom: 6px;
-        }
-        .flex-between {
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 6px 12px;
-        }
-        /* ===== 表格 ===== */
-        .table-wrap {
-            overflow-x: auto;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-        th {
+        input[type="text"], input[type="number"], select {
+            font: inherit;
+            font-size: 0.9rem;
+            color: var(--mdst-color-fg);
             background: var(--mdst-color-subtle);
-            text-align: left;
+            border: 1px solid transparent;
+            border-radius: 0;
             padding: 8px 10px;
-            font-weight: 600;
-            border-bottom: 0;
+            min-width: 0;
+            max-width: 100%;
         }
-        td {
-            padding: 7px 10px;
-            border-bottom: 0;
-            vertical-align: middle;
-        }
-        tr:hover td {
-            background: var(--mdst-color-subtle);
-        }
-        .rank-num {
-            font-weight: 600;
-            color: var(--mdst-color-muted);
-        }
-        .rank-1 {
-            color: var(--mdst-color-success);
-        }
-        .node-name {
-            font-weight: 500;
-            font-family: 'JetBrains Mono', 'Fira Code', monospace;
-            font-size: 0.85rem;
-        }
-        .type-tag {
-            font-size: 0.72rem;
-            background: var(--mdst-color-border);
-            padding: 1px 10px;
+        input[type="text"] { flex: 1 1 260px; }
+        input[type="number"] { width: 84px; }
+        input[readonly] { color: var(--mdst-color-muted); }
+        select { flex: 1 1 220px; }
+        input:focus, select:focus { outline: none; border-color: var(--mdst-color-focus); }
+        .btn {
+            font: inherit;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            cursor: pointer;
+            background: var(--mdst-color-control);
+            color: var(--mdst-color-fg);
+            border: 1px solid transparent;
             border-radius: 0;
+            white-space: nowrap;
+            transition: background var(--mdst-transition);
+        }
+        .btn:hover { background: #363636; }
+        .btn:active { background: #3f3f3f; }
+        .btn-primary { background: var(--mdst-color-fg); color: var(--mdst-color-bg); }
+        .btn-primary:hover { background: #ffffff; }
+        .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-success { background: var(--mdst-color-success); color: var(--mdst-color-bg); }
+        .btn-success:hover { filter: brightness(1.08); }
+        .btn-outline { background: transparent; color: var(--mdst-color-fg); }
+        .btn-outline:hover { background: var(--mdst-color-subtle); }
+        .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+        .info-text, .selected-display { color: var(--mdst-color-muted); font-size: 0.82rem; }
+        .progress-bg { height: 6px; margin-top: 12px; background: var(--mdst-color-subtle); overflow: hidden; }
+        .progress-fill { height: 100%; width: 0; background: var(--mdst-color-fg); transition: width 0.15s linear; }
+        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.9rem; }
+        th {
+            text-align: left;
+            font-size: var(--mdst-text-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
             color: var(--mdst-color-muted);
+            background: var(--mdst-color-subtle);
+            padding: 10px 14px;
+            white-space: nowrap;
+        }
+        td { padding: 10px 14px; white-space: nowrap; vertical-align: middle; }
+        tbody tr:hover td { background: var(--mdst-color-subtle); }
+        .node-name { font-family: var(--mdst-font-mono); font-size: 0.85em; }
+        .type-tag {
             display: inline-block;
+            font-size: var(--mdst-text-xs);
+            padding: 0.15em 0.45em;
+            background: var(--mdst-color-subtle);
+            color: var(--mdst-color-muted);
         }
-        .status-success {
-            color: var(--mdst-color-success);
-            font-weight: 500;
-        }
-        .status-fail {
-            color: var(--mdst-color-danger);
-            font-weight: 500;
-        }
-        .status-pending {
-            color: var(--mdst-color-warning);
-            font-weight: 500;
-        }
-        .speed-val {
-            font-weight: 500;
-            font-variant-numeric: tabular-nums;
-        }
+        .rank-num, .latency, .speed { font-family: var(--mdst-font-mono); font-size: 0.85em; }
+        .rank-num { color: var(--mdst-color-muted); }
+        .rank-1 { color: var(--mdst-color-fg); font-weight: 700; }
+        .speed-val { font-weight: 600; }
+        .status-pending { color: var(--mdst-color-muted); }
+        .status-success { color: var(--mdst-color-success); }
+        .status-fail { color: var(--mdst-color-danger); }
         .footer-info {
-            padding: 10px 0 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            justify-content: space-between;
             font-size: 0.82rem;
             color: var(--mdst-color-muted);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 6px 12px;
         }
-        select {
-            padding: 5px 12px;
-            border: 0;
-            border-radius: 0;
-            font-size: 0.9rem;
-            background: var(--mdst-color-surface);
-            min-width: 200px;
-            font-family: inherit;
-            cursor: pointer;
-        }
-        select:focus {
-            border-color: var(--mdst-color-focus);
-            outline: none;
-            box-shadow: none;
-        }
-        .selected-display {
-            background: var(--mdst-color-subtle);
-            padding: 2px 14px;
-            border-radius: 0;
-            font-size: 0.85rem;
-        }
-        .clear-btn {
-            color: var(--mdst-color-muted);
-            background: none;
-            border: 0;
-            cursor: pointer;
-            font-size: 0.8rem;
-            text-decoration: underline dotted;
-            padding: 0 4px;
-        }
-        .clear-btn:hover {
-            color: var(--mdst-color-danger);
-        }
-        .gap-2 {
-            gap: 6px 12px;
-        }
+        .flex-between { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+        .clear-btn { background: transparent; color: var(--mdst-color-fg); border: 1px solid transparent; }
+        .clear-btn:hover { background: var(--mdst-color-subtle); }
+
         @media (max-width: 640px) {
-            .card {
-                padding: 12px 14px;
-            }
-            input[type="text"] {
-                flex: 1 1 100%;
-                min-width: 0;
-            }
-            table {
-                font-size: 0.78rem;
-            }
-            th,
-            td {
-                padding: 5px 6px;
-            }
-            select {
-                min-width: 120px;
-            }
-            h1 {
-                font-size: 1.3rem;
-            }
+            body { padding: 18px 12px 40px; }
+            .card { padding: 14px; }
+            .row { gap: 8px; }
+            .row > input[type="text"], .row > select { flex-basis: 100%; width: 100%; }
+            .row > .btn { flex: 1 1 auto; text-align: center; }
+            #progressInfo { margin-left: 0 !important; flex-basis: 100%; }
+            .table-wrap { margin-inline: -14px; }
+            .footer-info { flex-direction: column; }
         }
     </style>
 </head>
@@ -309,14 +158,14 @@
         <div class="row mb-1">
             <label for="downloadUrl">⬇️ 下载文件</label>
             <input type="text" id="downloadUrl" placeholder="输入要加速的 GitHub 文件链接，自动读取剪贴板" />
-            <span style="font-size:0.78rem;color:#94a3b8;">📋 自动读取剪贴板</span>
+            <span style="font-size:0.78rem;color: var(--mdst-color-muted);">📋 自动读取剪贴板</span>
         </div>
         <!-- 并发 + 按钮 -->
         <div class="row" style="flex-wrap:wrap;gap:8px 14px;">
             <div class="row" style="gap:4px;">
                 <label for="concurrencyInput">并发</label>
                 <input type="number" id="concurrencyInput" value="5" min="0" style="width:60px;" />
-                <span style="font-size:0.8rem;color:#64748b;">（0=不限）</span>
+                <span style="font-size:0.8rem;color: var(--mdst-color-muted);">（0=不限）</span>
             </div>
             <button class="btn btn-primary" id="startBtn" onclick="startSpeedTest()">▶ 开始测速</button>
             <button class="btn btn-outline btn-sm" onclick="clearAllData()">🗑 清除数据</button>
@@ -342,7 +191,7 @@
     <div class="card" style="padding:0;overflow:hidden;">
         <div style="padding:14px 18px 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
             <h2 style="font-size:1.1rem;margin:0;font-weight:600;">全部节点测速结果</h2>
-            <span style="font-size:0.82rem;color:#64748b;">节点总数: <span id="nodeCount"></span> · 超时: 15s</span>
+            <span style="font-size:0.82rem;color: var(--mdst-color-muted);">节点总数: <span id="nodeCount"></span> · 超时: 15s</span>
         </div>
         <div class="table-wrap">
             <table>
@@ -368,7 +217,7 @@
         </div>
     </div>
 
-    <footer style="margin-top:10px;font-size:0.75rem;color:#94a3b8;text-align:center;">
+    <footer style="margin-top:10px;font-size:0.75rem;color: var(--mdst-color-muted);text-align:center;">
         数据保存在浏览器本地 · 刷新页面不丢失
     </footer>
 
