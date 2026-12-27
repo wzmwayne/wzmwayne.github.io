@@ -3,54 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>玩坏电脑的小站 · 导航</title>
-<meta name="description" content="玩坏电脑的小站：常用工具、项目与下载链接的集合。">
+<title>玩坏电脑的小站 · 项目与链接</title>
+<meta name="description" content="玩坏电脑的小站：项目集合、下载与常用链接。">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 4' shape-rendering='crispEdges'%3E%3Cpath fill='%238c8c8c' d='M0 1h1v2h-1zM1 0h1v1h-1zM1 2h1v2h-1zM2 1h1v2h-1zM3 0h1v1h-1zM3 2h1v2h-1zM4 1h1v2h-1z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/noll-ui/dist/noll-ui.min.css">
 <script src="/noll-ui/dist/noll.js" defer></script>
 <style>
-  /* 只保留站点特有的几处：标题字号、卡片头当折叠头用、链接按钮满宽 */
+  /* 站点特有的少量样式，其余全部来自 noll-ui */
   body { margin: 0; }
+  .site-head { padding-block: var(--mdst-space-6) var(--mdst-space-4); }
   .site-title { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 600; letter-spacing: .02em; margin: 0; }
   .site-nav a { color: var(--mdst-color-muted); text-decoration: none; font-size: var(--mdst-text-sm); }
   .site-nav a:hover { color: var(--mdst-color-fg); }
-  .site-head { padding-block: var(--mdst-space-6) var(--mdst-space-4); }
-  /* 折叠头沿用 noll-ui 自带的 chevron，只把卡片头当 summary 用 */
+  .mdst-grid { align-items: start; }
+  .project-head { display: flex; align-items: center; justify-content: space-between; gap: var(--mdst-space-sm); flex-wrap: wrap; }
+  .project-name { color: var(--mdst-color-fg); font-weight: 600; text-decoration: none; word-break: break-word; }
+  .project-name:hover { text-decoration: underline; }
+  .project-desc { margin: 0; font-size: var(--mdst-text-sm); color: var(--mdst-color-muted); }
+  .project-meta { gap: var(--mdst-space-1); }
+  #categories details details { background: var(--mdst-color-bg); padding: var(--mdst-space-2); }
+  #categories details details > summary { padding-inline: var(--mdst-space-2); }
+  .mdst-card__body .link { width: 100%; justify-content: center; }
   .group > summary { list-style: none; cursor: pointer; }
   .group > summary::-webkit-details-marker { display: none; }
-  .mdst-grid { align-items: start; }
   .group { break-inside: avoid; }
-  .mdst-card__body .link { width: 100%; justify-content: center; }
-  /* 嵌套子分组：比卡片更暗一档的"井"，里面的按钮（control 档）就有了明度边界 */
-  #categories details details {
-    background: var(--mdst-color-bg);
-    padding: var(--mdst-space-2);
-  }
-  #categories details details > summary { padding-inline: var(--mdst-space-2); }
   .announcement-content { white-space: pre-wrap; margin: 0; }
   .announcement-card { max-width: 48rem; }
+  .archived-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--mdst-space-2); }
+  .archived-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--mdst-space-2); font-size: var(--mdst-text-sm); }
+  .archived-item a { color: var(--mdst-color-fg); text-decoration: none; }
+  .archived-item a:hover { text-decoration: underline; }
+  .section-title { margin: 0; font-size: var(--mdst-text-lg); }
   footer.site-foot { padding-block: var(--mdst-space-8) var(--mdst-space-6); }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body class="mdst-ui">
-<a class="mdst-sr-only" href="#links">跳到链接</a>
+<a class="mdst-sr-only" href="#projects">跳到项目</a>
 
 <div class="mdst-container">
   <header class="mdst-bar site-head">
     <div class="mdst-stack" style="--mdst-stack-gap: var(--mdst-space-1)">
       <h1 class="site-title">玩坏电脑的小站</h1>
-      <p class="mdst-muted" style="margin:0">常用工具、项目与下载链接的集合。</p>
+      <p class="mdst-muted" style="margin:0">项目集合、下载与常用链接。</p>
     </div>
     <nav class="mdst-cluster site-nav" aria-label="站点导航">
+      <a href="#projects">项目</a>
       <a href="#links">链接</a>
       <a href="#announcements">公告</a>
-      <a href="/old/">旧版页面</a>
-      <a href="https://github.com/wzmwayne/wzmwayne.github.io">GitHub</a>
+      <a href="#archived">归档</a>
+      <a href="/logo">标志</a>
+      <a href="/ghp">节点测速</a>
+      <a href="/old/">旧版</a>
+      <a href="https://github.com/wzmwayne">GitHub</a>
     </nav>
   </header>
 
-  <div class="mdst-stack" style="--mdst-stack-gap: var(--mdst-space-6)">
+  <div class="mdst-stack" style="--mdst-stack-gap: var(--mdst-space-7)">
 
     <div class="mdst-banner mdst-danger mdst-banner--sm" role="alert">
       <div class="mdst-banner__content">
@@ -59,21 +68,40 @@
       </div>
     </div>
 
-    <section class="mdst-stack" id="links" aria-labelledby="links-heading">
+    <section class="mdst-stack" id="projects" aria-labelledby="projects-heading">
       <div class="mdst-bar">
-        <h2 id="links-heading" style="margin:0;font-size:var(--mdst-text-lg)">链接</h2>
+        <div class="mdst-cluster">
+          <h2 class="section-title" id="projects-heading">项目</h2>
+          <span class="mdst-tag mdst-tag--sm" id="project-count"></span>
+        </div>
         <label class="mdst-cluster mdst-small mdst-muted" style="--mdst-cluster-gap: var(--mdst-space-2)">
           搜索
-          <input type="search" id="q" class="mdst-input" placeholder="名称或网址" style="width:min(18rem,60vw)" />
+          <input type="search" id="q" class="mdst-input" placeholder="项目、链接或名称" style="width:min(20rem,64vw)" />
         </label>
       </div>
+      <div id="project-grid" class="mdst-grid" style="--mdst-grid-min: 17rem; --mdst-grid-gap: var(--mdst-space-4)"></div>
+      <p id="empty" class="mdst-muted" hidden>没有匹配的内容。</p>
+    </section>
+
+    <section class="mdst-stack" id="links" aria-labelledby="links-heading">
+      <div class="mdst-bar">
+        <h2 class="section-title" id="links-heading">链接</h2>
+      </div>
       <div id="categories" class="mdst-grid" style="--mdst-grid-min: 17rem; --mdst-grid-gap: var(--mdst-space-4)"></div>
-      <p id="empty" class="mdst-muted" hidden>没有匹配的链接。</p>
+      <p id="links-empty" class="mdst-muted" hidden>没有匹配的链接。</p>
     </section>
 
     <section class="mdst-stack" id="announcements" aria-labelledby="announcements-heading">
-      <h2 id="announcements-heading" style="margin:0;font-size:var(--mdst-text-lg)">公告</h2>
+      <h2 class="section-title" id="announcements-heading">公告</h2>
       <div id="announcement-list" class="mdst-stack"></div>
+    </section>
+
+    <section class="mdst-stack" id="archived" aria-labelledby="archived-heading">
+      <h2 class="section-title" id="archived-heading">归档项目</h2>
+      <details class="mdst-details mdst-details--section">
+        <summary>已归档的仓库 <span class="mdst-tag mdst-tag--sm" id="archived-count"></span></summary>
+        <ul class="archived-list" id="archived-list"></ul>
+      </details>
     </section>
 
     <footer class="mdst-stack site-foot">
@@ -84,15 +112,19 @@
   </div>
 </div>
 
+<script src="data/projects.js"></script>
 <script src="data/links.js"></script>
 <script src="data/announcements.js"></script>
 <script>
 (function () {
   "use strict";
+  var projectsEl = document.getElementById("project-grid");
   var linksEl = document.getElementById("categories");
   var listEl = document.getElementById("announcement-list");
+  var archivedEl = document.getElementById("archived-list");
   var q = document.getElementById("q");
   var empty = document.getElementById("empty");
+  var linksEmpty = document.getElementById("links-empty");
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -101,28 +133,53 @@
     return n;
   }
 
-  function countLinks(group) {
-    var n = 0;
-    for (var k in group) {
-      if (!group.hasOwnProperty(k) || k === "setting") continue;
-      var v = group[k];
-      if (typeof v === "string") { if (v.indexOf("[text]") !== 0) n++; }
-      else if (v && typeof v === "object") n += countLinks(v);
-    }
-    return n;
-  }
-
-  function makeLink(name, url) {
-    var a = el("a", "mdst-button link", name);
+  function makeLink(name, url, solid) {
+    var a = el("a", solid ? "mdst-button mdst-button--sm mdst-button--solid" : "mdst-button mdst-button--sm", name);
     a.href = url;
     a.target = "_blank";
     a.rel = "noopener";
     return a;
   }
 
-  function settingsOf(group) {
-    return group && group.setting ? group.setting : {};
+  /* ---------- 项目 ---------- */
+  function renderProjects() {
+    if (typeof nollRepos !== "object" || nollRepos === null) return;
+    var count = document.getElementById("project-count");
+    if (count) count.textContent = nollRepos.length;
+    for (var i = 0; i < nollRepos.length; i++) {
+      var r = nollRepos[i];
+      var card = el("article", "mdst-card");
+      var search = (r.name + " " + r.description + " " + r.language + " " + (r.topics || []).join(" ")).toLowerCase();
+      card.setAttribute("data-search", search);
+      var head = el("div", "mdst-card__header project-head");
+      var title = el("a", "project-name", r.name);
+      title.href = r.url;
+      title.target = "_blank";
+      title.rel = "noopener";
+      head.appendChild(title);
+      if (r.stars > 0) head.appendChild(el("span", "mdst-tag mdst-tag--sm", "★ " + r.stars));
+      card.appendChild(head);
+      var body = el("div", "mdst-card__body mdst-stack");
+      if (r.description) body.appendChild(el("p", "project-desc", r.description));
+      var meta = el("div", "mdst-cluster project-meta");
+      if (r.language) meta.appendChild(el("span", "mdst-tag mdst-tag--sm", r.language));
+      for (var t = 0; t < Math.min(3, (r.topics || []).length); t++) {
+        meta.appendChild(el("span", "mdst-tag mdst-tag--sm", r.topics[t]));
+      }
+      if (r.pushed) meta.appendChild(el("span", "mdst-small mdst-muted", r.pushed));
+      if (meta.childNodes.length) body.appendChild(meta);
+      var actions = el("div", "mdst-cluster");
+      actions.appendChild(makeLink("仓库", r.url, false));
+      if (r.homepage) actions.appendChild(makeLink("打开", r.homepage, true));
+      body.appendChild(actions);
+      card.appendChild(body);
+      projectsEl.appendChild(card);
+    }
   }
+
+  /* ---------- 链接 ---------- */
+  function countLinks(group) { return 0; }
+  function settingsOf(group) { return group && group.setting ? group.setting : {}; }
 
   function appendItems(body, group, depth) {
     for (var k in group) {
@@ -132,7 +189,12 @@
         if (v.indexOf("[text]") === 0) {
           body.appendChild(el("p", "mdst-small mdst-muted", v.slice(6)));
         } else {
-          body.appendChild(makeLink(k, v));
+          var a = el("a", "mdst-button link", k);
+          a.href = v;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.setAttribute("data-search", (k + " " + v).toLowerCase());
+          body.appendChild(a);
         }
       } else if (v && typeof v === "object") {
         appendGroup(body, v, k, depth + 1);
@@ -144,14 +206,12 @@
     var s = settingsOf(group);
     var collapsible = s.collapsible !== false;
     var collapsed = s.collapsed === true;
-    var wrap, head;
-
+    var wrap;
     if (depth === 0) {
       if (collapsible) {
         wrap = el("details", "mdst-card group");
         if (!collapsed) wrap.setAttribute("open", "");
-        head = el("summary", "mdst-card__header", title);
-        wrap.appendChild(head);
+        wrap.appendChild(el("summary", "mdst-card__header", title));
       } else {
         wrap = el("div", "mdst-card group");
         wrap.appendChild(el("div", "mdst-card__header", title));
@@ -162,7 +222,6 @@
       parent.appendChild(wrap);
       return;
     }
-
     if (collapsible) {
       wrap = el("details", "mdst-details mdst-details--sm");
       if (!collapsed) wrap.setAttribute("open", "");
@@ -178,7 +237,7 @@
     parent.appendChild(wrap);
   }
 
-  function render() {
+  function renderLinks() {
     if (typeof categories !== "object" || categories === null) return;
     for (var name in categories) {
       if (!categories.hasOwnProperty(name)) continue;
@@ -186,12 +245,10 @@
     }
   }
 
+  /* ---------- 公告 ---------- */
   function renderAnnouncements() {
     if (typeof announcements !== "object" || announcements === null) return;
-    if (!announcements.length) {
-      listEl.appendChild(el("p", "mdst-muted", "暂无公告"));
-      return;
-    }
+    if (!announcements.length) { listEl.appendChild(el("p", "mdst-muted", "暂无公告")); return; }
     for (var i = 0; i < announcements.length; i++) {
       var a = announcements[i];
       var card = el("article", "mdst-card announcement-card");
@@ -206,34 +263,62 @@
     }
   }
 
+  /* ---------- 归档 ---------- */
+  function renderArchived() {
+    if (typeof nollArchived !== "object" || nollArchived === null) return;
+    var count = document.getElementById("archived-count");
+    if (count) count.textContent = nollArchived.length;
+    for (var i = 0; i < nollArchived.length; i++) {
+      var r = nollArchived[i];
+      var li = el("li", "archived-item");
+      li.setAttribute("data-search", (r.name + " " + r.description).toLowerCase());
+      var a = el("a", null, r.name);
+      a.href = r.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      li.appendChild(a);
+      if (r.description) li.appendChild(el("span", "mdst-muted", r.description));
+      archivedEl.appendChild(li);
+    }
+  }
+
+  /* ---------- 搜索过滤 ---------- */
   function filter() {
     var term = (q.value || "").trim().toLowerCase();
+    var i, j, nodes;
+    /* 项目卡片 */
+    var cards = projectsEl.querySelectorAll(".mdst-card");
+    var anyProject = false;
+    for (i = 0; i < cards.length; i++) {
+      var hit = !term || cards[i].getAttribute("data-search").indexOf(term) > -1;
+      cards[i].hidden = !hit;
+      if (hit) anyProject = true;
+    }
+    /* 链接按钮 */
     var links = linksEl.querySelectorAll("a.link");
-    var i, j;
     for (i = 0; i < links.length; i++) {
-      var hit = !term || links[i].textContent.toLowerCase().indexOf(term) > -1 || (links[i].href || "").toLowerCase().indexOf(term) > -1;
-      links[i].hidden = !hit;
-      if (hit && term) {
-        var d = links[i].parentNode;
-        while (d && d !== linksEl) {
-          if (d.tagName === "DETAILS") d.open = true;
-          d = d.parentNode;
-        }
-      }
+      var lhit = !term || links[i].getAttribute("data-search").indexOf(term) > -1;
+      links[i].hidden = !lhit;
     }
     var groups = linksEl.querySelectorAll("details.group, div.group, details.mdst-details");
     for (i = groups.length - 1; i >= 0; i--) {
       var g = groups[i];
       var ls = g.querySelectorAll("a.link");
       var any = false;
-      for (j = 0; j < ls.length; j++) {
-        if (!ls[j].hidden) { any = true; break; }
-      }
+      for (j = 0; j < ls.length; j++) { if (!ls[j].hidden) { any = true; break; } }
       g.hidden = !any;
+      if (any && term && g.tagName === "DETAILS") g.open = true;
     }
-    empty.hidden = !(term && links.length && linksEl.querySelectorAll("a.link:not([hidden])").length === 0);
+    linksEmpty.hidden = !(term && links.length && linksEl.querySelectorAll("a.link:not([hidden])").length === 0);
+    empty.hidden = !(term && cards.length && !anyProject);
+    /* 归档条目 */
+    var items = archivedEl.querySelectorAll(".archived-item");
+    for (i = 0; i < items.length; i++) {
+      items[i].hidden = !(!term || items[i].getAttribute("data-search").indexOf(term) > -1);
+    }
   }
 
+  /* ---------- 浏览器信息 ---------- */
   function renderUA() {
     var ua = navigator.userAgent;
     var browser = "未知";
@@ -245,20 +330,22 @@
     if (ua.indexOf("Android") > -1) os = "Android";
     else if (ua.indexOf("Windows") > -1) os = "Windows";
     else if (ua.indexOf("Linux") > -1) os = "Linux";
-    else if (ua.indexOf("Mac") > -1) os = "macOS";
     else if (ua.indexOf("iPhone") > -1 || ua.indexOf("iPad") > -1) os = "iOS";
-    var summary = document.getElementById("ua-summary");
-    if (summary) summary.textContent = "浏览器：" + browser + " · 系统：" + os;
+    else if (ua.indexOf("Mac") > -1) os = "macOS";
+    var s = document.getElementById("ua-summary");
+    if (s) s.textContent = "浏览器：" + browser + " · 系统：" + os;
   }
 
-  render();
+  renderProjects();
+  renderLinks();
   renderAnnouncements();
+  renderArchived();
   renderUA();
   if (q) q.addEventListener("input", filter);
 })();
 </script>
 <noscript>
-  <div class="mdst-container"><p class="mdst-muted">本页需要启用 JavaScript 才能显示链接列表；也可以访问 <a href="/old/">旧版页面</a>。</p></div>
+  <div class="mdst-container"><p class="mdst-muted">本页需要启用 JavaScript 才能显示项目与链接列表；也可以访问 <a href="/old/">旧版页面</a>。</p></div>
 </noscript>
 </body>
 </html>
